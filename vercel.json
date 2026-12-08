@@ -16,14 +16,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "bitcoinbh.vercel.app"
         }
       ],
-      "destination": "https://www.bitcoinbh.com.br/:path*",
+      "destination": "https://www.bitcoinbh.com.br/$1",
       "permanent": true
     }
   ]
