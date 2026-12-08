@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /arquivo/
+
+Sitemap: https://www.bitcoinbh.com.br/sitemap.xml
