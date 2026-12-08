@@ -143,7 +143,7 @@ T = [
      '<p>Bitcoin BH is part of UaiBit and works alongside the people building Bitcoin in Belo Horizonte.</p>',
      '<p>Bitcoin BH es parte de UaiBit y camina junto a quienes construyen bitcoin en Belo Horizonte.</p>'),
     ('alt="Logo da UaiBit"', 'alt="UaiBit logo"', 'alt="Logo de UaiBit"'),
-    ('<span class="papel">Organização mãe</span>', '<span class="papel">Parent organization</span>', '<span class="papel">Organización matriz</span>'),
+    ('<span class="papel">Organização</span>', '<span class="papel">Organization</span>', '<span class="papel">Organización</span>'),
     ('<p>Bitcoin em Belo Horizonte e Minas Gerais: encontros, workshops e consultoria para empresas que querem adotar bitcoin com segurança.</p>',
      '<p>Bitcoin in Belo Horizonte and Minas Gerais: meetups, workshops and consulting for businesses adopting Bitcoin securely.</p>',
      '<p>Bitcoin en Belo Horizonte y Minas Gerais: encuentros, talleres y consultoría para empresas que quieren adoptar bitcoin con seguridad.</p>'),
