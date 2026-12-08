@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- GA4: o código de medição entra aqui depois que o fluxo "Site Bitcoin BH" for criado na conta Google do diretor -->
+<!-- Google Analytics 4 (conta UAIBIT, propriedade "Bitcoin BH", fluxo "Site Bitcoin BH") -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M7S9NDNFGQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-M7S9NDNFGQ');
+// Conta cada clique para entrar no grupo do WhatsApp e no ingresso do evento
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="chat.whatsapp.com"],a[href*="pagtickets"]');if(a){gtag('event',a.href.indexOf('pagtickets')>-1?'clique_ingresso_evento':'entrar_grupo_whatsapp',{link_text:(a.textContent||'').trim().slice(0,80)});}},true);
+</script>
 <title>Bitcoin BH | Comunidade Bitcoin em Belo Horizonte desde 2015</title>
 <meta name="description" content="Bitcoin BH é a comunidade de bitcoin de Belo Horizonte desde 2015. Faz parte da UaiBit, com parceiros como BH BitDevs, Fedi, Clube Bitcoin UFMG, Missão Bitcoin e W74.">
 <link rel="canonical" href="https://www.bitcoinbh.com.br/">
