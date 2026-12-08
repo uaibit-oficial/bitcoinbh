@@ -9,15 +9,21 @@ a{color:var(--laranja)}
 .pular:focus{left:8px}
 /* cabeçalho */
 .topo{position:sticky;top:0;z-index:50;background:rgba(14,14,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--borda)}
-.topo .container{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.topo .container{display:flex;align-items:center;gap:16px;height:68px}
+.menu{margin-left:auto}
 .marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:20px}
 .marca img{width:40px;height:40px;border-radius:50%}
 .marca span{color:var(--laranja)}
 .menu{display:flex;align-items:center;gap:22px}
 .menu a{color:var(--texto);text-decoration:none;font-size:15px}
 .menu a:hover{color:var(--laranja)}
-.idioma{font-size:14px;color:var(--cinza)}
-.idioma a{color:var(--cinza)}
+/* bandeiras de idioma (mesmo padrão do site da Chopp BH) */
+.idiomas{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.idiomas a,.idiomas span{display:flex;line-height:0;border-radius:3px}
+.bandeira{width:22px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.idiomas a{opacity:.75;transition:opacity .2s,transform .2s}
+.idiomas a:hover{opacity:1;transform:translateY(-1px)}
+.idiomas [aria-current]{outline:1.5px solid var(--laranja);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:background .2s,transform .2s;min-height:48px}
 .btn:hover{transform:translateY(-1px)}
 .btn-laranja{background:var(--laranja);color:#111}
@@ -44,6 +50,7 @@ h1 span,h2 span{color:var(--laranja)}
 .faixa-logos{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .faixa-logos a{display:flex;align-items:center;justify-content:center;width:64px;height:64px;background:#fff;border-radius:12px;padding:6px}
 .faixa-logos img{max-height:52px;width:auto}
+.faixa-logos a.escuro,.logo-escuro{background:#111 !important;border:1px solid var(--borda)}
 /* seções */
 section{padding:80px 0}
 .titulo{text-align:center;max-width:720px;margin:0 auto 44px}
@@ -65,6 +72,15 @@ h2{font-size:clamp(28px,3.6vw,40px);color:#fff;line-height:1.2;margin-bottom:12p
 .parceiro .logo{width:120px;height:120px;background:#fff;border-radius:18px;padding:10px;object-fit:contain}
 .parceiro .papel{font-size:13px;color:var(--laranja);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .destaque-uaibit{border-color:rgba(247,147,26,.5)}
+/* banner flutuante do evento */
+.evento-flutuante{position:fixed;right:18px;bottom:18px;z-index:60;width:300px;background:var(--fundo2);border:1px solid rgba(247,147,26,.55);border-radius:var(--raio);box-shadow:0 12px 40px rgba(0,0,0,.55);overflow:hidden}
+.evento-flutuante[hidden]{display:none}
+.evento-flutuante a{display:flex;flex-direction:column;gap:10px;padding:0 0 14px;text-decoration:none;color:var(--texto)}
+.evento-flutuante img{width:100%;aspect-ratio:954/500;object-fit:cover}
+.evento-texto{display:flex;flex-direction:column;gap:2px;padding:0 14px;font-size:14px;color:var(--cinza)}
+.evento-texto strong{color:#fff;font-size:15px}
+.evento-flutuante .btn{margin:0 14px;min-height:42px;padding:9px 16px;font-size:15px}
+.fechar-evento{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;cursor:pointer;z-index:1}
 /* chamada final */
 .chamada{text-align:center;background:radial-gradient(700px 300px at 50% 100%,rgba(37,211,102,.12),transparent 70%)}
 .chamada p{color:var(--cinza);max-width:560px;margin:0 auto 26px}
@@ -79,6 +95,15 @@ footer a{color:var(--cinza)}
  .menu a{padding:14px 4px;border-bottom:1px solid var(--borda);font-size:17px}
  .menu .btn{margin:12px 0;justify-content:center;font-size:16px;padding:12px}
  .abrir-menu{display:block}
+ .idiomas{margin-left:auto;gap:6px}
+ .idiomas [aria-current]{display:none}
+ .bandeira{width:24px;height:16px}
+ .evento-flutuante{left:10px;right:10px;bottom:10px;width:auto}
+ .evento-flutuante a{flex-direction:row;align-items:center;gap:10px;padding:8px 44px 8px 8px}
+ .evento-flutuante img{width:96px;border-radius:8px;flex:none}
+ .evento-texto{padding:0;font-size:12px}
+ .evento-texto strong{font-size:13px}
+ .evento-flutuante .btn{display:none}
  .hero{padding:48px 0 50px}
  .hero .container{grid-template-columns:1fr;gap:30px}
  .hero-logo{order:-1;width:170px}
