@@ -24,8 +24,9 @@ export default async function handler(req) {
   const t = TEXTOS[url.searchParams.get('lang')] || TEXTOS.pt;
   const usd = await cotacao();
   const agora = new Date().toLocaleString(t.loc, { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  const preco = usd ? 'US$ ' + Math.round(usd).toLocaleString('en-US') : null;
-  const logo = new URL('/img/bitcoin-bh-logo-512.png', url.origin).toString();
+  const preco = usd ? 'US$ ' + Math.round(usd).toLocaleString(t.loc) : null;
+  // Logo embutida no próprio programa (não depende de buscar no site, que nas prévias é protegido)
+  const logo = await fetch(new URL('../img/bitcoin-bh-logo-512.png', import.meta.url)).then((r) => r.arrayBuffer());
 
   return new ImageResponse(
     {
