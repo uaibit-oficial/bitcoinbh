@@ -30,7 +30,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <meta property="og:title" content="Bitcoin BH | Comunidad Bitcoin en Belo Horizonte desde 2015">
 <meta property="og:description" content="Comunidad bitcoin de Belo Horizonte desde 2015. Parte de UaiBit, con BH BitDevs, Fedi, Clube Bitcoin UFMG, Missão Bitcoin y W74.">
 <meta property="og:url" content="https://www.bitcoinbh.com.br/es/">
-<meta property="og:image" content="https://www.bitcoinbh.com.br/img/og-bitcoinbh.jpg">
+<meta property="og:image" content="https://www.bitcoinbh.com.br/api/og?lang=es">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -86,6 +87,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="hero"><div class="container">
  <div>
   <span class="selo">Belo Horizonte · desde 2015</span>
+  <a class="cotacao" id="cotacao-btc" href="https://mempool.space/" target="_blank" rel="noopener" hidden>₿ Bitcoin ahora: <strong>…</strong> <small>se actualiza cada minuto · mempool.space</small></a>
   <h1>La comunidad <span>Bitcoin</span> de Belo Horizonte</h1>
   <p>Desde 2015 reunimos a quienes se interesan por bitcoin en Belo Horizonte para aprender, compartir experiencias y crecer juntos.</p>
   <div class="acoes">
@@ -236,6 +238,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var b=document.querySelector('.abrir-menu'),m=document.getElementById('menu');
 b.addEventListener('click',function(){var a=m.classList.toggle('aberto');b.setAttribute('aria-expanded',a);b.textContent=a?'✕':'☰';});
 m.addEventListener('click',function(e){if(e.target.tagName==='A'&&m.classList.contains('aberto')){m.classList.remove('aberto');b.setAttribute('aria-expanded',false);b.textContent='☰';}});
+</script>
+<script>
+// Precio del bitcoin en dólares (fuente gratuita mempool.space). Oculto si la fuente falla.
+(function(){var el=document.getElementById('cotacao-btc');if(!el||!window.fetch)return;
+function at(){fetch('https://mempool.space/api/v1/prices').then(function(r){return r.json()}).then(function(d){if(d&&d.USD>0){el.querySelector('strong').textContent='US$ '+Math.round(d.USD).toLocaleString('en-US');el.hidden=false;}}).catch(function(){});}
+at();setInterval(at,60000);})();
 </script>
 </body>
 </html>
