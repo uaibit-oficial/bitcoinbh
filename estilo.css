@@ -112,3 +112,8 @@ footer a{color:var(--cinza)}
  section{padding:56px 0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* cotação do bitcoin no topo */
+.cotacao{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;width:fit-content;margin:0 0 18px;padding:8px 16px;border-radius:12px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.35);color:var(--texto);text-decoration:none;font-size:16px}
+.cotacao strong{color:var(--laranja);font-size:22px}
+.cotacao small{color:var(--cinza);font-size:12px}
+.cotacao[hidden]{display:none}
