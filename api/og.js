@@ -28,7 +28,7 @@ export default async function handler(req) {
   // Logo embutida no próprio programa (não depende de buscar no site, que nas prévias é protegido)
   const logo = await fetch(new URL('../img/bitcoin-bh-logo-512.png', import.meta.url)).then((r) => r.arrayBuffer());
 
-  return new ImageResponse(
+  const imagem = new ImageResponse(
     {
       type: 'div',
       props: {
@@ -58,7 +58,14 @@ export default async function handler(req) {
     {
       width: 1200,
       height: 630,
-      headers: { 'Cache-Control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=600' },
     },
   );
+  // A biblioteca acrescenta "guardar por 1 ano"; trocamos por 5 minutos para o preço não ficar velho.
+  return new Response(imagem.body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'image/png',
+      'Cache-Control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=600',
+    },
+  });
 }
