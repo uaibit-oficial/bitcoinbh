@@ -242,7 +242,7 @@ m.addEventListener('click',function(e){if(e.target.tagName==='A'&&m.classList.co
 <script>
 // Precio del bitcoin en dólares (fuente gratuita mempool.space). Oculto si la fuente falla.
 (function(){var el=document.getElementById('cotacao-btc');if(!el||!window.fetch)return;
-function at(){fetch('https://mempool.space/api/v1/prices').then(function(r){return r.json()}).then(function(d){if(d&&d.USD>0){el.querySelector('strong').textContent='US$ '+Math.round(d.USD).toLocaleString('en-US');el.hidden=false;}}).catch(function(){});}
+function at(){fetch('https://mempool.space/api/v1/prices').then(function(r){return r.json()}).then(function(d){if(d&&d.USD>0){el.querySelector('strong').textContent='US$ '+Math.round(d.USD).toLocaleString(document.documentElement.lang||'pt-BR');el.hidden=false;}}).catch(function(){});}
 at();setInterval(at,60000);})();
 </script>
 </body>
